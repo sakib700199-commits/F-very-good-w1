@@ -1,0 +1,17 @@
+# render.yaml — Render deployment configuration
+services:
+  - type: web
+    name: storage-worker-1
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn worker:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --max-requests 500 --timeout 120
+    envVars:
+      - key: WORKER_ID
+        value: worker-render-1
+      - key: MAX_STORAGE_MB
+        value: "350"
+      - key: WORKER_AUTH_TOKEN
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: "3.12"
